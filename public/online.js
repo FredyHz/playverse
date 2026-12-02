@@ -23,7 +23,7 @@
     O.sock.on('chess:state', d => {
       const prev = O.ch, moved = prev && d.history.length > prev.history.length, ended = d.over && !(prev && prev.over);
       O.ch = d; O.chRecv = Date.now(); O.chg = CH.create(d.fen); CUI.reset(); O.msg = ''; O.chAnim = !!moved;
-      if (moved) CHV.moveSound({ capture: /x/.test(d.history[d.history.length - 1]) }, O.chg);
+      if (moved) { const san = d.history[d.history.length - 1]; CHV.moveSound({ capture: /x/.test(san), castle: /^O-O/.test(san), promo: /=/.test(san) }, O.chg); }
       if (ended) CHV.modalClosed = false;
       if (ended) { const my = d.white.id === O.user.id ? 'w' : 'b'; if (d.over.winner === my) { confetti(); snd.win(); } else d.over.winner ? snd.bad() : snd.ok(); refresh(); }
       oR();
@@ -48,14 +48,15 @@
   const msg = () => O.msg ? `<p style="color:var(--pk)"><b>${esc(O.msg)}</b></p>` : '';
   function oR() {
     window.refreshChrome && window.refreshChrome();
+    if ((typeof CHV !== 'undefined') && CHV.fsOn && !(O.room && O.room.settings.game === 'chess' && O.room.phase !== 'lobby')) CHV.fsExit();
     if (O.room && O.room.phase === 'playing' && O.room.settings.game === 'basta' && O.bs && !O.bsr && O.bs.drawn === O.bs.round + '|' + O.bs.locked && $('#bsheet')) {
       const sd = $('#bsplayers'); if (sd) sd.innerHTML = bsSide(); return; // no se borra lo que el jugador está escribiendo
     }
     const el = $('#ov'); if (!el) return;
     el.innerHTML = !O.user ? fAuth() : !O.room ? fHome() : O.room.phase === 'lobby' ? fLobby() : O.room.phase === 'playing' ? fPlay() : fEnd();
     if (BUI.after) BUI.after();
-    if (window.CUI) CUI.after();
-    if (window.CHV) CHV.post();
+    if ((typeof CUI !== 'undefined')) CUI.after();
+    if ((typeof CHV !== 'undefined')) CHV.post();
   }
 
   const fAuth = () => `<div class="card" style="max-width:420px"><h3>${O.form === 'login' ? 'Entrar' : 'Crear cuenta'}</h3>
@@ -213,7 +214,7 @@
     async av(a) { try { O.user = (await api('me', 'PATCH', { avatar: a })).user; snd.click(); oR(); } catch (e) {} },
     async create() { const r = await emit('room:create'); O.msg = r.error || ''; snd.click(); },
     async join() { const r = await emit('room:join', { code: $('#jc').value }); O.msg = r.error || ''; r.error ? snd.bad() : snd.ok(); oR(); },
-    leave() { O.sock.emit('room:leave'); O.room = O.q = O.rev = O.end = null; O.msg = ''; snd.click(); loadLb(); },
+    leave() { if ((typeof CHV !== 'undefined')) CHV.fsExit(); O.sock.emit('room:leave'); O.room = O.q = O.rev = O.end = null; O.msg = ''; snd.click(); loadLb(); },
     ready(v) { O.sock.emit('room:ready', v); snd.click(); },
     set() { O.sock.emit('room:settings', { subject: $('#ss').value, diff: +$('#sd').value }); },
     async start() { const r = await emit('room:start'); O.msg = r && r.error || ''; oR(); },

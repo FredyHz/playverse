@@ -1,0 +1,7 @@
+Sonidos del ajedrez
+
+Por defecto PLAYVERSE sintetiza el sonido de las piezas de madera. Para usar grabaciones reales:
+1. Copia aquí tus archivos (mp3, ogg o wav).
+2. Crea manifest.json en esta carpeta, por ejemplo:
+   { "move": ["move1.mp3", "move2.mp3"], "cap": ["captura1.mp3"], "castle": ["enroque.mp3"], "check": ["jaque.mp3"], "promo": ["corona.mp3"], "pick": ["tomar.mp3"] }
+3. Recarga la página con Ctrl + Shift + R. Las claves que no incluyas seguirán usando el sonido sintetizado.

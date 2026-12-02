@@ -11,7 +11,7 @@ const CUI = {
       const mv = CUI.targets.filter(m => m.to === sq);
       if (mv.length) { if (mv[0].promo) { CUI.promo = mv; return o.redraw(); } CUI.sel = null; CUI.targets = []; return o.send(mv[0]); }
     }
-    if (p && p.color === g.turn() && o.mine(p.color)) { CUI.sel = sq; CUI.targets = g.moves().filter(m => m.from === sq); snd.click(); }
+    if (p && p.color === g.turn() && o.mine(p.color)) { CUI.sel = sq; CUI.targets = g.moves().filter(m => m.from === sq); ((typeof CHV !== 'undefined') ? CHV.play('pick') : snd.click()); }
     else { CUI.sel = null; CUI.targets = []; }
     o.redraw();
   },

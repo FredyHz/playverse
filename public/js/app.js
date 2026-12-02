@@ -37,7 +37,7 @@ let V='home',A=null,SC={},TM,LASTH='',SQ='',F='all',RP='week',RS=0;const GI={};
 const R2H={home:()=>'#/',catalog:()=>'#/juegos',cat:a=>'#/cat/'+a,game:a=>'#/juego/'+a,rank:()=>'#/ranking',prof:()=>'#/perfil',online:()=>'#/online'};
 function go(v,a){snd.click();clearInterval(TM);const h=R2H[v](a);if(location.hash!==h)location.hash=h;render()}
 function parse(){const p=location.hash.replace(/^#\/?/,'').split('/'),k=p[0];return k==='juegos'?['catalog']:k==='cat'&&CATS[p[1]]?['cat',p[1]]:k==='juego'&&GAMES[p[1]]?['game',p[1]]:k==='ranking'?['rank']:k==='perfil'?['prof']:k==='online'?['online']:['home']}
-function render(){LASTH=location.hash;[V,A]=parse();PV.menu(0);if(V!=='online'&&window.PVO)PVO.clear();
+function render(){LASTH=location.hash;[V,A]=parse();PV.menu(0);if((typeof CHV !== 'undefined')&&CHV.fsOn&&!(V==='game'&&A==='chess')&&V!=='online')CHV.fsExit();if(V!=='online'&&window.PVO)PVO.clear();
   const views={home:vHome,catalog:vCatalog,cat:vCat,game:vGame,rank:vRank,prof:vProf,online:()=>window.vOnline()};
   $('#app').innerHTML=`<div class="view">${views[V]()}</div>`;chrome();
   if(V==='game'&&GAMES[A].st!=='soon')GI[A]();if(V==='online')window.onlineInit();if(V==='home')homeLoad();if(V==='rank')rankLoad();scrollTo(0,0)}
