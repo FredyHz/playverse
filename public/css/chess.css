@@ -124,3 +124,23 @@
 .cert-soc{display:flex;gap:16px;justify-content:center;margin:4px 0}.cert-soc a{color:#f6e3a1;font-weight:800}
 .cert-h{font-size:.8rem;color:#d2b98a;margin:6px 0 0}
 .chroom a{color:#f6e3a1;font-weight:800}
+
+/* ===== Pantalla completa (cuando está activa, el ajedrez ocupa toda la ventana) ===== */
+.ch3-top .ch3-back{margin-left:8px}.ch3-top .ch3-eng{margin-left:auto}
+body.chfs{overflow:hidden}
+body.chfs #side,body.chfs #top,body.chfs #ov-bg{display:none!important}
+body.chfs #shell{display:block}
+body.chfs main{padding:0;max-width:none}
+body.chfs .ch3.chroom{position:fixed;inset:0;z-index:50;margin:0;border:0;border-radius:0;overflow:auto;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+body.chfs .ch3-main{grid-template-columns:auto minmax(260px,360px);justify-content:center;gap:16px}
+body.chfs .ch3-left{width:min(calc(100vw - 420px),calc(100vh - 262px));width:min(calc(100vw - 420px),calc(100dvh - 262px));min-width:300px}
+body.chfs .ch3-panel{position:static;max-height:calc(100vh - 262px);max-height:calc(100dvh - 262px);overflow:auto}
+body.chfs .ch3-bar{position:fixed;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);margin:0;z-index:5;justify-content:center;box-shadow:0 6px 24px #000a}
+@media(max-width:900px),(orientation:portrait){
+ body.chfs .ch3-main{grid-template-columns:1fr}
+ body.chfs .ch3-left{width:min(100%,calc(100vh - 330px));width:min(100%,calc(100dvh - 330px));min-width:0;margin:0 auto}
+ body.chfs .ch3-panel{max-height:none}
+ body.chfs .ch3-bar{position:static;transform:none;width:auto;max-width:none;margin-top:10px}
+}
+/* La animación de entrada deja un "contenedor con transformación" que atraparía el modo pantalla completa */
+body.chfs .view,body.chfs .view>*{animation:none!important;transform:none!important}
